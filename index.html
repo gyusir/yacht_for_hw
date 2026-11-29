@@ -16,7 +16,7 @@
   <script>
     // Force reload when app version changes (iOS Safari has no hard-refresh)
     (function(){
-      var V='5.9.0';
+      var V='5.10.0';
       var K='yacht-v';
       var prev=localStorage.getItem(K);
       localStorage.setItem(K,V);
@@ -30,12 +30,12 @@
   </script>
   <title>Yacht Dice</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=5.9.0">
+  <link rel="stylesheet" href="css/style.css?v=5.10.0">
 </head>
 <body>
   <header>
     <div class="header-top">
-      <h1><span data-i18n="title_yacht">Yacht Dice</span><span class="app-version">v5.9.0</span></h1>
+      <h1><span data-i18n="title_yacht">Yacht Dice</span><span class="app-version">v5.10.0</span></h1>
       <div class="header-top-controls">
         <button id="lang-toggle" class="btn-icon" title="Language" aria-label="Toggle language">KO</button>
         <button id="bgm-toggle" aria-label="Toggle music" aria-pressed="false">&#9834;</button>
@@ -317,6 +317,83 @@
     </div>
   </section>
 
+  <!-- Screen: Secret game room (tap the version label 5 times) -->
+  <section id="screen-lab" class="screen">
+    <div class="card lab-card">
+      <div id="lab-home">
+        <div class="card-header-row"><h2 data-i18n="lab_title">Secret Game Room</h2></div>
+        <p class="lab-desc" data-i18n="lab_desc">Hidden brain games.</p>
+        <div class="lab-games">
+          <button id="lab-open-fence" class="lab-game">
+            <svg class="lab-game-icon" viewBox="0 0 60 60" aria-hidden="true">
+              <rect x="0" y="0" width="60" height="60" rx="12" fill="#646488"/>
+              <path d="M15 15 H35 V25 H45 V45 H15 Z" fill="none" stroke="#d8b86c" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="15" cy="15" r="2.5" fill="#d8b86c"/><circle cx="45" cy="15" r="2.5" fill="#d8b86c"/>
+              <text x="25" y="35" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+            </svg>
+            <span class="lab-game-text">
+              <span class="lab-game-title" data-i18n="fence_title">Fence</span>
+              <span class="lab-game-desc" data-i18n="fence_card_desc">Draw one closed fence.</span>
+              <span id="lab-fence-best" class="lab-game-best"></span>
+            </span>
+          </button>
+        </div>
+        <button id="btn-lab-back" class="btn-secondary btn-full-width btn-mt-16" data-i18n="lab_back">Back</button>
+      </div>
+
+      <div id="fence-view" hidden>
+        <div class="fence-top">
+          <button id="fence-back" class="fence-back" aria-label="Back">&#8249;</button>
+          <h2 data-i18n="fence_title">Fence</h2>
+          <button id="fence-rules-btn" class="btn-tutorial" data-i18n="fence_rules">Rules</button>
+        </div>
+        <div id="fence-levels" class="fence-levels" role="tablist">
+          <button data-level="easy" role="tab"><span data-i18n="fence_level_easy">Easy</span><small>5×5</small></button>
+          <button data-level="normal" role="tab"><span data-i18n="fence_level_normal">Normal</span><small>6×6</small></button>
+          <button data-level="hard" role="tab"><span data-i18n="fence_level_hard">Hard</span><small>7×7</small></button>
+          <button data-level="expert" role="tab"><span data-i18n="fence_level_expert">Expert</span><small>8×8</small></button>
+        </div>
+        <div class="fence-status">
+          <span id="fence-timer" class="fence-timer">00:00</span>
+          <span id="fence-best" class="fence-best"></span>
+        </div>
+        <div id="fence-board" class="fence-board"></div>
+        <div class="fence-tools">
+          <div class="fence-mode" role="group">
+            <button id="fence-mode-line" class="active" data-i18n="fence_mode_line">Line</button>
+            <button id="fence-mode-x" data-i18n="fence_mode_x">✕ Mark</button>
+          </div>
+          <button id="fence-undo" class="fence-tool" data-i18n="fence_undo">Undo</button>
+          <button id="fence-clear" class="fence-tool" data-i18n="fence_clear">Clear</button>
+        </div>
+        <button id="fence-buzzer" class="fence-buzzer" data-i18n="fence_buzzer">Buzzer</button>
+        <div id="fence-result" class="fence-result" hidden>
+          <p id="fence-result-title" class="fence-result-title"></p>
+          <p id="fence-result-detail" class="fence-result-detail"></p>
+          <button id="fence-next" class="btn-primary" data-i18n="fence_new">New Puzzle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlay: Fence rules -->
+  <div id="overlay-fence-rules" class="overlay hidden">
+    <div class="overlay-content fence-rules">
+      <button id="fence-rules-close" class="fence-rules-close" aria-label="Close">&times;</button>
+      <span class="fence-rules-badge" data-i18n="fence_rules_badge">RULES</span>
+      <h3 data-i18n="fence_title">Fence</h3>
+      <div id="fence-rules-example" class="fence-board fence-board-example"></div>
+      <ol class="fence-rules-list">
+        <li data-i18n="fence_rule_1"></li>
+        <li data-i18n="fence_rule_2"></li>
+        <li data-i18n="fence_rule_3"></li>
+        <li data-i18n="fence_rule_4"></li>
+        <li data-i18n="fence_rule_5"></li>
+      </ol>
+      <p class="fence-rules-controls" data-i18n="fence_rule_controls"></p>
+    </div>
+  </div>
+
   <!-- Overlay: Disconnection -->
   <div id="overlay-disconnect" class="overlay hidden">
     <div class="overlay-content">
@@ -425,24 +502,26 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-check-compat.js"></script>
 
   <!-- Game Scripts (query string for iOS Safari cache busting) -->
-  <script src="js/firebase-config.js?v=5.9.0"></script>
-  <script src="js/i18n.js?v=5.9.0"></script>
-  <script src="js/audio.js?v=5.9.0"></script>
-  <script src="js/sfx.js?v=5.9.0"></script>
-  <script src="js/nickname.js?v=5.9.0"></script>
-  <script src="js/scoring.js?v=5.9.0"></script>
-  <script src="js/augments.js?v=5.9.0"></script>
-  <script src="js/dice.js?v=5.9.0"></script>
-  <script src="js/dice-skins.js?v=5.9.0"></script>
-  <script src="js/auth.js?v=5.9.0"></script>
-  <script src="js/history.js?v=5.9.0"></script>
-  <script src="js/ui.js?v=5.9.0"></script>
-  <script src="js/augment-ui.js?v=5.9.0"></script>
-  <script src="js/lobby.js?v=5.9.0"></script>
-  <script src="js/bot-ai.js?v=5.9.0"></script>
-  <script src="js/bot-game.js?v=5.9.0"></script>
-  <script src="js/game.js?v=5.9.0"></script>
-  <script src="js/tutorial.js?v=5.9.0"></script>
-  <script src="js/app.js?v=5.9.0"></script>
+  <script src="js/firebase-config.js?v=5.10.0"></script>
+  <script src="js/i18n.js?v=5.10.0"></script>
+  <script src="js/audio.js?v=5.10.0"></script>
+  <script src="js/sfx.js?v=5.10.0"></script>
+  <script src="js/nickname.js?v=5.10.0"></script>
+  <script src="js/scoring.js?v=5.10.0"></script>
+  <script src="js/augments.js?v=5.10.0"></script>
+  <script src="js/dice.js?v=5.10.0"></script>
+  <script src="js/dice-skins.js?v=5.10.0"></script>
+  <script src="js/auth.js?v=5.10.0"></script>
+  <script src="js/history.js?v=5.10.0"></script>
+  <script src="js/ui.js?v=5.10.0"></script>
+  <script src="js/augment-ui.js?v=5.10.0"></script>
+  <script src="js/lobby.js?v=5.10.0"></script>
+  <script src="js/bot-ai.js?v=5.10.0"></script>
+  <script src="js/bot-game.js?v=5.10.0"></script>
+  <script src="js/game.js?v=5.10.0"></script>
+  <script src="js/tutorial.js?v=5.10.0"></script>
+  <script src="js/fence.js?v=5.10.0"></script>
+  <script src="js/minigames.js?v=5.10.0"></script>
+  <script src="js/app.js?v=5.10.0"></script>
 </body>
 </html>
