@@ -30,6 +30,8 @@
 | `sfx.js` | SFX 매니저. Web Audio API 기반, 폴리포닉 효과음 (주사위 굴림/홀드 토글/카테고리 확정). 음소거 상태는 `audio.js`와 공유 (단일 ♪ 토글) |
 | `nickname.js` | 닉네임 생성·관리. 언어별 닉네임 (ko/en) |
 | `tutorial.js` | 단계별 튜토리얼. 게임 화면 기반 인터랙티브 가이드 |
+| `fence.js` | 비밀 게임방 "울타리 치기" 엔진(DOM 없음, Node에서도 require). 격자·정답 판정(`check`)·해 개수 세기(`solve`)·퍼즐 생성(`generate(level, seed)`: 칸 영역을 키워 단일 고리를 만들고, 해가 하나로 유지되는 동안 숫자를 지움). 난이도 easy 5×5 / normal 6×6 / hard 7×7 / expert 8×8. 테스트 `node tools/fence_test.js [N]` |
+| `minigames.js` | 비밀 게임방 화면. 버전 표시(`.app-version`)를 3초 안에 5번 누르면 열림(게임 중 제외). 울타리 치기 보드(SVG)·탭/드래그 입력·✕ 표시·되돌리기·버저(두 번 눌러 제출, 기회 1번). 서버 없이 브라우저에서만 동작하고 최고 기록·최근 퍼즐 목록은 localStorage(`yacht-fence-*`) |
 | `ui.js` | 화면 전환, 스코어카드 렌더링(이벤트 위임), 토스트(동적 표시 시간), 오버레이 |
 | `augments.js` | 증강 24종 정의·점수 파이프라인. `functions/augments.js`의 **동일 사본** (수정은 functions 쪽에서 하고 복사. `tools/augment_sim.js --conflict`가 일치 여부 검사) |
 | `augment-ui.js` | 증강 모드 UI: 선택 모달(비공개 동시 선택)·공개, 증강 바, 능동 증강 시트(주사위 변경/봉인/교환/더블/동전/콜샷/올인), 점수 미리보기 보정, 굴림 상한 계산 |

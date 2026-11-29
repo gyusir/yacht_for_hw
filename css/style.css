@@ -3706,3 +3706,125 @@ button.aug-chip.armed:disabled { opacity: 1; }
   [data-dice-skin="ascend"][data-dice-color="claude"][data-ascend-level="3"]:not(.ascend-up) .die:not(.rolling) { animation: none; }
 }
 .skin-option.active[data-skin-id="ascend"] .skin-preview-die[data-dice-color="claude"] { border-color: #fbf3ea; }
+
+/* ===== Secret game room (js/minigames.js) ===== */
+.lab-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+.lab-games { display: flex; flex-direction: column; gap: 10px; }
+.lab-game {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 14px; text-align: left; cursor: pointer;
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  transition: border-color var(--transition), background var(--transition);
+}
+.lab-game:hover { border-color: var(--accent); background: var(--surface-hover); }
+.lab-game-icon { width: 52px; height: 52px; flex: none; }
+.lab-game-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lab-game-title { font-weight: 700; font-size: 1.05rem; }
+.lab-game-desc { font-size: 0.85rem; color: var(--text-muted); }
+.lab-game-best { font-size: 0.78rem; color: var(--text-muted); }
+.lab-game-best:empty { display: none; }
+
+/* Fence board colours follow the design mockup in both themes. */
+:root { --fence-board: #646488; --fence-board-edge: #7b7ba3; --fence-gold: #d8b86c; --fence-answer: #5fd38a; }
+
+.fence-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.fence-top h2 { flex: 1; font-size: 1.35rem; margin: 0; }
+.fence-top .btn-tutorial { margin: 0; }
+.fence-back {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  border: 1.5px solid var(--border); background: none; color: var(--text);
+  font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0 0 3px;
+}
+.fence-back:hover { border-color: var(--accent); color: var(--accent); }
+
+.fence-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.fence-levels button {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 7px 4px; border-radius: var(--radius-sm); cursor: pointer;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 0.85rem; font-weight: 600;
+}
+.fence-levels button small { font-size: 0.7rem; font-weight: 400; color: var(--text-muted); }
+.fence-levels button.active { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+.fence-status { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.fence-timer { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fence-best { font-size: 0.85rem; color: var(--text-muted); }
+
+.fence-board {
+  background: var(--fence-board); border: 1.5px solid var(--fence-board-edge);
+  border-radius: 16px; padding: 6px; aspect-ratio: 1 / 1;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(30, 30, 60, 0.25);
+}
+.fence-svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.fence-dots circle { fill: var(--fence-gold); }
+.fence-nums text { fill: #fff; font-size: 44px; font-weight: 500; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; pointer-events: none; }
+.fence-lines line { stroke: var(--fence-gold); stroke-width: 12; stroke-linecap: round; }
+.fence-marks path { stroke: rgba(255, 255, 255, 0.55); stroke-width: 4; stroke-linecap: round; fill: none; }
+.fence-answer line { stroke: var(--fence-answer); stroke-width: 22; stroke-linecap: round; opacity: 0.55; }
+.fence-board.is-over .fence-svg { cursor: default; }
+.fence-board.is-win { border-color: var(--fence-gold); box-shadow: 0 0 0 3px rgba(216, 184, 108, 0.45), 0 6px 18px rgba(30, 30, 60, 0.25); }
+.fence-making { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; }
+
+.fence-tools { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.fence-mode { display: flex; border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden; margin-right: auto; }
+.fence-mode button {
+  border: none; background: none; color: var(--text-muted); cursor: pointer;
+  padding: 7px 14px; font-size: 0.85rem; font-weight: 600;
+}
+.fence-mode button.active { background: var(--accent); color: #fff; }
+.fence-tool {
+  border: 1.5px solid var(--border); background: none; color: var(--text);
+  border-radius: 20px; padding: 7px 12px; font-size: 0.85rem; cursor: pointer;
+}
+.fence-tool:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.fence-tool.armed { border-color: var(--danger); color: var(--danger); }
+.fence-tools button:disabled, .fence-mode button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.fence-buzzer {
+  display: block; width: 100%; margin-top: 14px; min-height: 56px;
+  border: none; border-radius: 28px; cursor: pointer;
+  background: linear-gradient(180deg, #e8c879, #c99f45); color: #3a2a08;
+  font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 #9c7a2e, 0 6px 14px rgba(160, 120, 40, 0.3);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.fence-buzzer:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #9c7a2e, 0 3px 8px rgba(160, 120, 40, 0.3); }
+.fence-buzzer.armed { background: linear-gradient(180deg, #f07b6b, #d24c3c); color: #fff; box-shadow: 0 4px 0 #9a2f23, 0 6px 14px rgba(200, 60, 40, 0.3); animation: fenceArmed 0.8s ease infinite alternate; }
+.fence-buzzer:disabled { opacity: 0.5; cursor: not-allowed; }
+.fence-buzzer[hidden] { display: none; }
+@keyframes fenceArmed { from { filter: brightness(1); } to { filter: brightness(1.15); } }
+
+.fence-result { margin-top: 14px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.fence-result[hidden] { display: none; }
+.fence-result-title { font-size: 1.2rem; font-weight: 700; }
+.fence-result-detail { color: var(--text-muted); font-size: 0.92rem; }
+
+/* Rules overlay, styled after the mockup */
+.overlay-content.fence-rules {
+  position: relative; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto;
+  background: #35373c; color: #f1f1f4; padding: 28px 22px 22px; gap: 12px;
+}
+.fence-rules h3 { font-size: 1.8rem; font-weight: 800; margin: 0; }
+.fence-rules-badge {
+  display: inline-block; padding: 4px 14px; border-radius: 6px;
+  border: 1.5px solid #8a86c8; background: #3c3a5a; color: #c9c6ee;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.25em;
+}
+.fence-rules-close {
+  position: absolute; top: 14px; right: 14px; width: 36px; height: 36px;
+  border: none; background: none; color: #c4c4cc; font-size: 1.9rem; line-height: 1; cursor: pointer;
+}
+.fence-rules-close:hover { color: #fff; }
+.fence-board-example { width: 100%; max-width: 320px; aspect-ratio: auto; }
+.fence-board-example .fence-svg { cursor: default; }
+.fence-rules-list { text-align: left; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.5; }
+.fence-rules-controls { font-size: 0.82rem; color: #b8b8c4; text-align: left; line-height: 1.5; border-top: 1px solid #4a4c52; padding-top: 10px; width: 100%; }
+
+@media (max-width: 480px) {
+  .lab-card { padding: 20px 16px; }
+  .fence-mode button { padding: 7px 11px; }
+  .fence-tool { padding: 7px 10px; }
+}
